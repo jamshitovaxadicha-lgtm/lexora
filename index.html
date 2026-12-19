@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEXORA — Words that stay with you</title>
+<meta name="claude:search" content="Lexora is a vocabulary learning web app with flashcards, a practice quiz, word exploration by category and a personal notebook. It includes SAT and academic English words with Uzbek translations and a daily word goal. Clean light purple design. Similar to Quizlet-style flashcard study tools.">
+<style>
+:root{--ink:#25213a;--muted:#77738a;--paper:#f7f6fb;--white:#fff;--purple:#7565c9;--pale:#eeeafd;--line:#e9e6f1;--green:#39866c;--rose:#c46c83}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:26px 30px 50px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{font-size:24px;font-weight:850;letter-spacing:2px}.brand span{color:var(--purple)}.tagline{color:var(--muted);font-size:12px;letter-spacing:.3px}.profile{background:var(--white);border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:13px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:26px}.sidebar{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:16px;height:max-content;position:sticky;top:18px}
+.nav-title{font-size:10px;letter-spacing:1.5px;color:#aaa4b9;font-weight:800;margin:8px 10px 12px}.nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;background:transparent;color:#666178;text-align:left;margin:3px 0}.nav.active,.nav:hover{background:var(--pale);color:var(--purple);font-weight:700}.nav .ico{width:22px;text-align:center;font-size:17px}
+main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:2px 0 22px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:var(--purple);font-weight:800}.welcome h1{font-size:30px;line-height:1.15;margin:6px 0}.welcome p{color:var(--muted);margin:0}.date{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat,.panel,.hero-card{background:var(--white);border:1px solid var(--line);border-radius:18px}.stat{padding:17px 18px}.stat-label{font-size:12px;color:var(--muted)}.stat-number{font-size:27px;font-weight:800;margin-top:4px}.stat-note{font-size:11px;color:var(--green)}
+.columns{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h2{font-size:16px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.hero-card{background:linear-gradient(125deg,#30294d,#51447c);color:white;padding:22px;position:relative;overflow:hidden}.hero-card:after{content:"Aa";position:absolute;right:24px;top:4px;font-size:100px;font-weight:900;color:#ffffff12}.hero-card .eyebrow{color:#c9c0ff}.hero-card h2{font-size:23px;margin:6px 0}.hero-card p{color:#e0dced;font-size:13px;max-width:380px}.primary{background:var(--purple);color:white;padding:11px 16px;border-radius:11px;font-weight:700}.hero-card .primary{background:#fff;color:#3b315c}.secondary{background:var(--pale);color:var(--purple);padding:10px 14px;border-radius:10px;font-weight:700}.ghost{background:transparent;color:var(--muted);padding:8px}.word-list{display:flex;flex-direction:column;gap:10px}.word-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0 11px}.word-row:last-child{border:0;padding-bottom:0}.word-row strong{display:block}.word-row small{color:var(--muted)}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#f0eef7;color:#6c6385}
+.progress-track{height:8px;background:#efedf4;border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;width:0;background:var(--purple);border-radius:20px;transition:width .3s}
+.view{display:none}.view.active{display:block}.section-title{margin:0 0 5px;font-size:25px}.section-desc{color:var(--muted);margin:0 0 20px;font-size:13px}
+.flash-wrap{max-width:650px;margin:20px auto}.flashcard{background:white;border:1px solid var(--line);border-radius:24px;min-height:270px;padding:35px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 35px #2920440a}.flashcard .word{font-size:36px;font-weight:850;margin:8px 0}.flashcard .definition{font-size:17px;max-width:440px}.flashcard .translation{color:var(--muted);margin-top:8px}.flash-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.flash-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:12px 3px}
+.quiz-box{max-width:650px;margin:20px auto}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.answer{padding:14px;border:1px solid var(--line);background:white;border-radius:12px;text-align:left}.answer:hover{border-color:var(--purple);background:#faf9ff}.answer.correct{border-color:#78b69e;background:#eff9f4}.answer.wrong{border-color:#d99aaa;background:#fff3f5}.feedback{min-height:25px;font-weight:700;font-size:13px}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.category{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left}.category:hover{border-color:var(--purple);transform:translateY(-1px)}.category .emoji{font-size:25px}.category strong{display:block;margin:8px 0 2px}.category small{color:var(--muted)}
+.word-table{width:100%;border-collapse:collapse}.word-table th,.word-table td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);font-size:13px}.word-table th{color:var(--muted);font-weight:600}.empty{padding:28px;text-align:center;color:var(--muted)}
+@media(max-width:780px){.app{padding:18px 15px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;padding:8px;gap:4px}.nav-title{display:none}.nav{white-space:nowrap;width:auto;padding:9px 11px}.columns{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat-number{font-size:22px}.date{display:none}}
+@media(max-width:440px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.answers,.category-grid{grid-template-columns:1fr}.flashcard{padding:25px 18px}.flashcard .word{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">LEX<span>O</span>RA.</div><div class="tagline">WORDS THAT STAY WITH YOU.</div></div><div class="profile">✦ Your learning space</div></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="nav-title">YOUR WORKSPACE</div>
+<button class="nav active" data-view="dashboard"><span class="ico">⌂</span> Dashboard</button>
+<button class="nav" data-view="flashcards"><span class="ico">▤</span> Flashcards</button>
+<button class="nav" data-view="practice"><span class="ico">✳</span> Practice quiz</button>
+<button class="nav" data-view="explore"><span class="ico">⌕</span> Explore words</button>
+<button class="nav" data-view="notebook"><span class="ico">▧</span> My notebook</button>
+<div class="nav-title" style="margin-top:24px">YOUR GOAL</div>
+<div style="padding:0 10px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>Daily words</span><b id="dailyCount">0 / 5</b></div><div class="progress-track"><div class="progress-fill" id="dailyBar"></div></div><div class="sub">A little practice every day adds up.</div></div>
+</aside>
+<main>
+<section class="view active" id="dashboard">
+<div class="welcome"><div><div class="eyebrow">YOUR DAILY PRACTICE</div><h1>Small steps, stronger vocabulary.</h1><p>Welcome to your personal word-learning space.</p></div><div class="date" id="today"></div></div>
+<div class="stats">
+<div class="stat"><div class="stat-label">Words in your notebook</div><div class="stat-number" id="statSaved">0</div><div class="stat-note">Your personal collection</div></div>
+<div class="stat"><div class="stat-label">Words reviewed</div><div class="stat-number" id="statReviewed">0</div><div class="stat-note">Every review counts</div></div>
+<div class="stat"><div class="stat-label">Quiz accuracy</div><div class="stat-number" id="statAccuracy">—</div><div class="stat-note">Based on your attempts</div></div>
+</div>
+<div class="columns">
+<div>
+<div class="hero-card"><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Make words part of your world.</h2><p>Learn vocabulary in context, test what you know, and revisit words that need more practice.</p><button class="primary" onclick="showView('flashcards')">Start learning&nbsp; →</button></div>
+<div class="panel" style="margin-top:16px"><div class="panel-head"><h2>Word of the day</h2><span class="pill">TODAY'S PICK</span></div><div style="font-size:25px;font-weight:800" id="dailyWord">Resilient</div><div class="sub" id="dailyMeaning">Able to recover after difficulties.</div><p style="font-size:13px;margin-bottom:0">“A resilient learner sees mistakes as part of progress.”</p></div>
+</div>
+<div class="panel"><div class="panel-head"><h2>Recently studied</h2><span class="sub">Your activity</span></div><div class="word-list" id="recentList"><div class="empty">Your recently reviewed words will appear here.</div></div><button class="secondary" style="width:100%;margin-top:16px" onclick="showView('notebook')">Open my notebook</button></div>
+</div>
+</section>
+<section class="view" id="flashcards">
+<h1 class="section-title">Flashcards</h1><p class="section-desc">Recall first. Flip the card when you're ready to check.</p>
+<div class="flash-wrap"><div class="flash-meta"><span id="cardCategory">ACADEMIC ENGLISH</span><span id="cardCount">1 / 10</span></div><div class="flashcard" id="flashcard"><div class="eyebrow">WORD</div><div class="word" id="flashWord">Resilient</div><div class="sub" id="pronunciation">/rɪˈzɪliənt/</div><div class="definition" id="flashDefinition" style="display:none"></div><div class="translation" id="flashTranslation" style="display:none"></div><button class="secondary" id="flipBtn" style="margin-top:22px" onclick="flipCard()">Reveal meaning</button></div><div class="flash-actions"><button class="secondary" onclick="rateCard('again')">↻ Study again</button><button class="primary" onclick="rateCard('know')">I know this ✓</button></div><div class="sub" style="text-align:center;margin-top:12px">Words you mark as “study again” are added to your notebook.</div></div>
+</section>
+<section class="view" id="practice">
+<h1 class="section-title">Practice quiz</h1><p class="section-desc">Choose the best meaning. Learn from every answer.</p>
+<div class="quiz-box panel"><div class="panel-head"><span class="pill">QUICK QUIZ</span><span class="sub" id="quizProgress">Question 1</span></div><div class="eyebrow">WHAT DOES THIS WORD MEAN?</div><h2 id="quizWord" style="font-size:30px;margin:8px 0">Abundant</h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="primary" id="nextQuiz" style="display:none" onclick="nextQuestion()">Next question →</button></div>
+</section>
+<section class="view" id="explore">
+<h1 class="section-title">Explore vocabulary</h1><p class="section-desc">Choose a collection and grow your vocabulary by topic.</p>
+<div class="category-grid">
+<button class="category" onclick="setCategory('Academic English')"><span class="emoji">📚</span><strong>Academic English</strong><small>Formal and university-level words</small></button>
+<button class="category" onclick="setCategory('Everyday English')"><span class="emoji">☕</span><strong>Everyday English</strong><small>Useful words for daily conversations</small></button>
+<button class="category" onclick="setCategory('Science & Technology')"><span class="emoji">⚛️</span><strong>Science & Technology</strong><small>Explore ideas and innovation</small></button>
+<button class="category" onclick="setCategory('SAT Vocabulary')"><span class="emoji">✍️</span><strong>SAT Vocabulary</strong><small>Challenging words in context</small></button>
+</div><div class="panel" style="margin-top:16px"><h2 id="collectionTitle">Academic English</h2><p class="sub" id="collectionDesc">A curated starter set for thoughtful reading and writing.</p><button class="primary" onclick="showView('flashcards')">Study this collection →</button></div>
+</section>
+<section class="view" id="notebook">
+<h1 class="section-title">My notebook</h1><p class="section-desc">Your saved words and the words you want to revisit.</p>
+<div class="panel"><div class="panel-head"><h2>Saved vocabulary</h2><span class="pill" id="notebookCount">0 WORDS</span></div><div id="notebookContent" class="empty">No saved words yet. Mark a flashcard as “Study again” to add it here.</div></div>
+</section>
+</main></div></div>
+<script>
+const words=[
+{word:"Resilient",pron:"/rɪˈzɪliənt/",meaning:"Able to recover or adapt after difficulties.",uz:"Qiyinchiliklardan keyin tiklana oladigan; bardoshli.",example:"A resilient learner keeps going after a difficult lesson.",cat:"Academic English"},
+{word:"Abundant",pron:"/əˈbʌndənt/",meaning:"Existing in large quantities; more than enough.",uz:"Mo‘l-ko‘l, serob.",example:"The region is abundant in natural resources.",cat:"Academic English"},
+{word:"Inevitable",pron:"/ɪnˈevɪtəbl/",meaning:"Certain to happen; impossible to avoid.",uz:"Muqarrar, oldini olib bo‘lmaydigan.",example:"Change is an inevitable part of life.",cat:"Academic English"},
+{word:"Subtle",pron:"/ˈsʌtl/",meaning:"Not obvious; delicate or difficult to notice.",uz:"Nozik, darrov sezilmaydigan.",example:"There is a subtle difference between the two ideas.",cat:"Academic English"},
+{word:"Ambiguous",pron:"/æmˈbɪɡjuəs/",meaning:"Having more than one possible meaning; unclear.",uz:"Ikki xil talqin qilinishi mumkin bo‘lgan; noaniq.",example:"The instructions were ambiguous, so we asked for clarification.",cat:"Academic English"},
+{word:"Diligent",pron:"/ˈdɪlɪdʒənt/",meaning:"Showing careful and persistent effort.",uz:"Tirishqoq, qunt bilan ishlaydigan.",example:"Diligent practice can improve a skill over time.",cat:"Academic English"},
+{word:"Convey",pron:"/kənˈveɪ/",meaning:"To communicate or express an idea or feeling.",uz:"Yetkazmoq, ifodalamoq.",example:"A good example can convey a complex idea.",cat:"Academic English"},
+{word:"Profound",pron:"/prəˈfaʊnd/",meaning:"Very deep or intense; showing great insight.",uz:"Chuqur, teran.",example:"The book had a profound effect on its readers.",cat:"Academic English"},
+{word:"Adapt",pron:"/əˈdæpt/",meaning:"To change to suit new conditions.",uz:"Moslashmoq.",example:"Students learn to adapt to new environments.",cat:"Academic English"},
+{word:"Scarce",pron:"/skers/",meaning:"Not available in large amounts; limited.",uz:"Kam, tanqis.",example:"Clean water can be scarce in dry regions.",cat:"Academic English"},
+{word:"Curious",pron:"/ˈkjʊriəs/",meaning:"Eager to know or learn something.",uz:"Qiziquvchan.",example:"Curious people often ask thoughtful questions.",cat:"Everyday English"},
+{word:"Reliable",pron:"/rɪˈlaɪəbl/",meaning:"Able to be trusted or depended on.",uz:"Ishonchli.",example:"Use reliable sources for your research.",cat:"Everyday English"},
+{word:"Innovate",pron:"/ˈɪnəveɪt/",meaning:"To introduce new ideas or methods.",uz:"Yangilik yaratmoq, innovatsiya qilmoq.",example:"Small teams can innovate quickly.",cat:"Science & Technology"},
+{word:"Hypothesis",pron:"/haɪˈpɑːθəsɪs/",meaning:"A proposed explanation that can be tested.",uz:"Tekshirish mumkin bo‘lgan ilmiy taxmin.",example:"The experiment was designed to test the hypothesis.",cat:"Science & Technology"},
+{word:"Evaluate",pron:"/ɪˈvæljueɪt/",meaning:"To judge the value, quality, or importance of something.",uz:"Baholamoq, tahlil qilmoq.",example:"We should evaluate the evidence before deciding.",cat:"SAT Vocabulary"}
+];
+let cardIndex=0,flipped=false,quizIndex=0,quizCorrect=0,quizTotal=0,quizLocked=false,category="Academic English";
+function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+let saved=load("lexoraSaved",[]),reviewed=Number(load("lexoraReviewed",0))||0,recent=load("lexoraRecent",[]);
+if(!Array.isArray(saved))saved=[];if(!Array.isArray(recent))recent=[];
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem("lexoraSaved",JSON.stringify(saved));localStorage.setItem("lexoraReviewed",String(reviewed));localStorage.setItem("lexoraRecent",JSON.stringify(recent));}catch(e){}}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="flashcards")renderCard();if(name==="practice")renderQuiz();if(name==="notebook")renderNotebook();}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function currentSet(){let set=words.filter(w=>w.cat===category);return set.length?set:words;}
+function renderCard(){let set=currentSet();if(cardIndex>=set.length)cardIndex=0;let w=set[cardIndex];flipped=false;$("cardCategory").textContent=category.toUpperCase();$("cardCount").textContent=(cardIndex+1)+" / "+set.length;$("flashWord").textContent=w.word;$("pronunciation").textContent=w.pron;$("flashDefinition").textContent=w.meaning+" Example: "+w.example;$("flashTranslation").textContent=w.uz;$("flashDefinition").style.display="none";$("flashTranslation").style.display="none";$("flipBtn").textContent="Reveal meaning";}
+function flipCard(){flipped=!flipped;$("flashDefinition").style.display=flipped?"block":"none";$("flashTranslation").style.display=flipped?"block":"none";$("flipBtn").textContent=flipped?"Hide meaning":"Reveal meaning";}
+function rateCard(rating){let w=currentSet()[cardIndex];reviewed++;recent=[w.word,...recent.filter(x=>x!==w.word)].slice(0,4);if(rating==="again"&&!saved.includes(w.word))saved.push(w.word);if(rating==="know")saved=saved.filter(x=>x!==w.word);persist();updateStats();cardIndex=(cardIndex+1)%currentSet().length;renderCard();}
+function renderQuiz(){quizLocked=false;$("feedback").textContent="";$("nextQuiz").style.display="none";$("quizProgress").textContent="Question "+(quizIndex+1);let w=words[(quizIndex*3+1)%words.length];window.currentQuizWord=w;$("quizWord").textContent=w.word;let wrong=words.filter(x=>x.word!==w.word).sort((a,b)=>a.word.localeCompare(b.word)).slice((quizIndex*2)%8,(quizIndex*2)%8+3);let opts=[w,...wrong].sort((a,b)=>((a.word.charCodeAt(0)+quizIndex)%7)-((b.word.charCodeAt(0)+quizIndex)%7));$("answers").innerHTML="";opts.forEach(o=>{let btn=document.createElement("button");btn.className="answer";btn.textContent=o.meaning;btn.onclick=()=>answerQuiz(btn,o,w);$("answers").appendChild(btn);});}
+function answerQuiz(btn,choice,correct){if(quizLocked)return;quizLocked=true;quizTotal++;let isRight=choice.word===correct.word;if(isRight){quizCorrect++;btn.classList.add("correct");$("feedback").textContent="Correct — great work!";$("feedback").style.color="var(--green)";}else{btn.classList.add("wrong");$("feedback").textContent="Not quite. The correct meaning: "+correct.meaning;$("feedback").style.color="var(--rose)";if(!saved.includes(correct.word))saved.push(correct.word);}document.querySelectorAll(".answer").forEach(b=>b.disabled=true);$("nextQuiz").style.display="inline-block";persist();updateStats();}
+function nextQuestion(){quizIndex++;renderQuiz();}
+function setCategory(cat){category=cat;cardIndex=0;$("collectionTitle").textContent=cat;$("collectionDesc").textContent="Explore words from the "+cat+" collection.";showView("flashcards");}
+function renderNotebook(){let found=words.filter(w=>saved.includes(w.word));$("notebookCount").textContent=found.length+" WORDS";if(!found.length){$("notebookContent").className="empty";$("notebookContent").textContent="No saved words yet. Mark a flashcard as “Study again” or miss a quiz question to add it here.";return;}$("notebookContent").className="";$("notebookContent").innerHTML='<table class="word-table"><thead><tr><th>WORD</th><th>MEANING</th><th></th></tr></thead><tbody>'+found.map(w=>`<tr><td><b>${w.word}</b></td><td>${w.meaning}</td><td><button class="ghost" data-remove="${w.word}">Remove</button></td></tr>`).join("")+'</tbody></table>';document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>removeWord(b.dataset.remove)));}
+function removeWord(word){saved=saved.filter(x=>x!==word);persist();renderNotebook();updateStats();}
+function updateStats(){$("statSaved").textContent=saved.length;$("statReviewed").textContent=reviewed;$("statAccuracy").textContent=quizTotal?Math.round(quizCorrect/quizTotal*100)+"%":"—";$("dailyCount").textContent=Math.min(reviewed,5)+" / 5";$("dailyBar").style.width=Math.min(reviewed,5)/5*100+"%";$("recentList").innerHTML=recent.length?recent.map(w=>'<div class="word-row"><div><strong>'+w+'</strong><small>Recently reviewed</small></div><span class="pill">REVIEWED</span></div>').join(""):'<div class="empty">Your recently reviewed words will appear here.</div>';}
+$("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});updateStats();renderCard();renderQuiz();
+</script>
+</body>
+</html>
